@@ -1,0 +1,4 @@
+smash
+*.o
+cmake-build-*/
+.idea/

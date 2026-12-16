@@ -4,6 +4,9 @@ A simplified Unix shell written for an Operating Systems course. It runs on Linu
 
 ## Features
 - Built-in commands: `chprompt`, `showpid`, `pwd`, `cd` (including `cd -`), `jobs`, `fg`, `kill`, `quit [kill]`, `alias`, `unalias`, `whoami`
+- `listdir`: a sorted directory tree
+- `netinfo`: IP address, subnet mask, gateway and DNS servers of an interface
+- Wildcards (`*`, `?`) through bash
 - External programs, in the foreground or in the background with `&`
 - Job list for background processes
 - Output redirection (`>`, `>>`) and pipes (`|`, `|&`)
@@ -22,7 +25,3 @@ smash> jobs
 [1] sleep 100 &
 ```
 
-## Known issues
-- Wildcard commands such as `ls *.txt` fail.
-- `listdir` and `netinfo` have code but are not connected to the command parser.
-- Ctrl+C sends `SIGINT` to the foreground process rather than `SIGKILL`.

@@ -258,6 +258,14 @@ Command *SmallShell::CreateCommand(const char *cmd_line) {
         _removeBackgroundSign(line);
         return new WhoAmICommand(line);
     }
+    else if(firstWord.compare("listdir")==0){
+        _removeBackgroundSign(line);
+        return new ListDirCommand(line);
+    }
+    else if(firstWord.compare("netinfo")==0){
+        _removeBackgroundSign(line);
+        return new NetInfo(line);
+    }
     else{
         return new ExternalCommand(line, alia);
     }
@@ -852,6 +860,12 @@ void ExternalCommand::execute() {
     bool is_complex = false;
     bool is_background = false;
 
+    // bash gets the full command line, without the trailing '&'
+    string bashLine = _trim(command);
+    if (!bashLine.empty() && bashLine.back() == '&') {
+        bashLine.pop_back();
+    }
+
     // Detect if the command is complex or should run in the background
     for (int i = 0; i < numOfArgs; ++i) {
         if (ArgsCommand[i] == nullptr) continue;
@@ -886,7 +900,7 @@ void ExternalCommand::execute() {
         }
 
         if (is_complex) {
-            if (execl("/bin/bash", "bash", "-c", cmd_line, (char*)nullptr) == -1) {
+            if (execl("/bin/bash", "bash", "-c", bashLine.c_str(), (char*)nullptr) == -1) {
                 perror("smash error: exec failed");
                 exit(1);
             }
@@ -1433,6 +1447,7 @@ void NetInfo::execute() {
     struct ifreq {
         char ifr_name[16];
         struct sockaddr ifr_addr;
+        char padding[24]; // the kernel copies back a full struct ifreq
     } ifreq;
 
     memset(&ifreq, 0, sizeof(ifreq));

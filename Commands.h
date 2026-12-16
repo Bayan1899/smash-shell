@@ -52,7 +52,6 @@ public:
 
 class ExternalCommand : public Command {
 public:
-    char* cmd_line;
     string aliasStr;
     ExternalCommand(const char *cmd_line, string aliasStr): Command(cmd_line),aliasStr(aliasStr){}
 

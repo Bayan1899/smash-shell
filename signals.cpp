@@ -27,7 +27,7 @@ void ctrlCHandler(int sig_num) {
     if (killPid == shell.getPid()){
         return;
     }
-    if(kill(killPid,sig_num) == -1){
+    if(kill(killPid,SIGKILL) == -1){
         perror("smash error: kill failed");
         return;
     }

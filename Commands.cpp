@@ -51,7 +51,7 @@ string findx(vector<pair<string,string>>& vec,string command){
             return pair.second;/////second
         }
     }
-    return "fuch firas";
+    return "";
 }
 
 string nonQuotes(const string& str) {
